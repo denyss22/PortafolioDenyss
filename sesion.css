@@ -1,0 +1,61 @@
+/* =====================================================
+   BOTÓN DE SESIÓN EN EL NAVBAR
+   (archivo aparte: no hace falta tocar style.css)
+   ===================================================== */
+.nav-sesion{
+    display: flex;
+    align-items: center;
+}
+
+.navmenu li a.btn-sesion{
+    padding: 0.5rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: blueviolet;
+    background: #fff;
+    border: 1.5px solid blueviolet;
+    border-radius: 50px;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.navmenu li a.btn-sesion::after{
+    display: none;
+}
+
+.navmenu li a.btn-sesion:hover{
+    color: #fff;
+    background: blueviolet;
+    transform: translateY(-2px);
+}
+
+.sesion-activa{
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.sesion-nombre{
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1100px){
+    .navmenu{ gap: 1.4rem; }
+}
+
+@media (max-width: 768px){
+    .sesion-activa{
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .sesion-nombre{
+        max-width: none;
+        color: #2a1840;
+    }
+}

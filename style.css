@@ -1,0 +1,2694 @@
+/* =====================================================
+   VARIABLES GLOBALES
+   ===================================================== */
+:root{
+    --border-glow: rgba(138, 43, 226, 0.4);  /* Color de borde usado en hamburguesa y menú móvil */
+}
+
+/* Scroll suave al hacer clic en enlaces internos */
+html{
+    scroll-behavior: smooth;
+}
+
+/* Reinicia márgenes y paddings por defecto del navegador */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    background-color: rgb(217, 45, 220);
+    background: rgb(233, 99, 233);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgb(45, 147, 220);
+}
+
+.logo{
+    font-family: 'Gill Sans';
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: blueviolet;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    transition: opacity 0.3s ease;
+}
+
+.logo span{
+    background: linear-gradient(135deg, blueviolet, rgb(226, 43, 192));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo:hover{
+    opacity: 0.9;
+}
+
+.navmenu{
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.navmenu li a{
+    text-decoration: none;
+    color: blueviolet;
+    font-size: 1rem;
+    font-weight: 600;
+    position: relative;
+    padding: 0.4rem 0;
+    transition: color 0.3s ease;
+}
+
+.navmenu li a:hover{
+    color: rgb(226, 43, 192);
+}
+
+/* Línea animada debajo de cada enlace */
+.navmenu li a::after{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, rgb(226, 43, 192), rgb(45, 147, 220));
+    border-radius: 4px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navmenu li a:hover::after{
+    width: 100%;
+}
+
+.menu-toggle{
+    display: none;
+}
+
+/* Botón hamburguesa estilizado */
+.hamburguesa{
+    display: none;
+    width: 42px;
+    height: 42px;
+    background: rgb(255, 254, 254);
+    border: 1px solid var(--border-glow);
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;                       /* Oculta el texto nativo */
+    transition: all 0.3s ease;
+}
+
+/* Líneas de la hamburguesa creadas con CSS puro */
+.hamburguesa::before,
+.hamburguesa::after{
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background-color: rgb(5, 5, 5);
+    border-radius: 2px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.hamburguesa::before{
+    transform: translateY(-4px);
+}
+
+.hamburguesa::after{
+    transform: translateY(4px);
+}
+
+/* ---------- Navbar en pantallas pequeñas ---------- */
+@media (max-width: 768px){
+    .hamburguesa{
+        display: flex;                  /* Mostrar en pantallas pequeñas */
+    }
+
+    /* Desplegable del menú móvil */
+    .navmenu{
+        position: fixed;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: rgb(21, 204, 218);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-glow);
+        flex-direction: column;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .navmenu li a{
+        font-size: 1.1rem;
+    }
+
+    .navmenu.active{
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* Animación de X del botón hamburguesa */
+    .hamburguesa.active::before{
+        transform: rotate(45deg);
+        background-color: rgb(21, 204, 218);
+    }
+
+    .hamburguesa.active::after{
+        transform: rotate(-45deg);
+        background-color: rgb(218, 21, 202);
+    }
+
+    .hamburguesa.active{
+        border-color: blueviolet;
+        background: rgb(250, 248, 249);
+    }
+}   /* <- Aquí cierra el @media del navbar */
+
+
+/* =====================================================
+   SECCIÓN INICIO  (concepto: "un libro abierto")
+   Fondo oscuro como un escritorio, un libro con dos páginas:
+   a la izquierda el texto, a la derecha tu foto como polaroid.
+   ===================================================== */
+
+:root{
+    --tinta: #2a1840;                   /* Morado muy oscuro (texto) */
+    --morado: blueviolet;
+    --rosa: rgb(226, 43, 192);
+    --azul: rgb(45, 147, 220);
+    --papel: #fdf7ff;                   /* Color de las páginas (blanco con toque lila) */
+}
+
+/* ---------- El "escritorio" (fondo de la sección) ---------- */
+.inicio{
+    position: relative;
+    min-height: 100vh;
+    padding: 130px max(calc((100% - 1040px) / 2 + 56px), calc(4% + 40px)) 70px; /* Alinea el contenido dentro del libro */
+    display: grid;
+    grid-template-columns: 1fr 1fr;     /* Dos páginas: izquierda y derecha */
+    column-gap: 6rem;                   /* Espacio del lomo (centro del libro) */
+    align-items: center;
+    overflow: hidden;
+    perspective: 1800px;                /* Necesario para el efecto de pasar página */
+    background-color: #1d1030;
+    background-image:
+        radial-gradient(circle at 50% 15%, rgba(233, 99, 233, 0.35), transparent 50%),  /* Luz rosa de "lámpara" */
+        radial-gradient(circle at 10% 95%, rgba(21, 204, 218, 0.22), transparent 45%);  /* Reflejo cian abajo */
+    background-size: 200% 200%;
+    animation: luz 14s ease-in-out infinite;
+}
+
+/* La luz del escritorio se mueve muy despacio */
+@keyframes luz{
+    0%, 100%{ background-position: 0% 0%, 100% 100%; }
+    50%{ background-position: 60% 30%, 40% 70%; }
+}
+
+/* ---------- El libro (se dibuja con un pseudo-elemento) ---------- */
+.inicio::before{
+    content: '';
+    position: absolute;
+    top: 105px;
+    bottom: 40px;
+    left: 50%;
+    width: min(1040px, 92%);
+    transform: translateX(-50%);
+    border-radius: 14px;
+    /* Dos páginas con sombra en el centro, como el lomo del libro */
+    background: linear-gradient(to right,
+        var(--papel) 0%, #f4e8fc 44%, #dcc8f0 50%, #f4e8fc 56%, var(--papel) 100%);
+    /* Bordes de las hojas apiladas + sombra sobre el escritorio */
+    box-shadow:
+        0 8px 0 -2px #efe0fa,
+        0 15px 0 -5px #dcc6f0,
+        0 45px 80px rgba(0, 0, 0, 0.55);
+    z-index: 0;
+}
+
+/* ---------- Marcapáginas (cinta rosa que se balancea) ---------- */
+.inicio::after{
+    content: '';
+    position: absolute;
+    top: 92px;
+    left: calc(50% + 12px);
+    width: 30px;
+    height: 95px;
+    background: linear-gradient(180deg, var(--rosa), var(--morado));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);  /* Corte en V */
+    transform-origin: top center;
+    animation: balanceo 4s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes balanceo{
+    0%, 100%{ transform: rotate(-3deg); }
+    50%{ transform: rotate(3deg); }
+}
+
+/* ---------- Página izquierda: el texto ---------- */
+.inicio-contenido{
+    position: relative;
+    z-index: 1;
+}
+
+/* Cada elemento aparece uno tras otro, como si se escribiera */
+.inicio-contenido > *{
+    animation: aparecer 0.8s ease backwards;
+}
+.inicio-contenido > :nth-child(1){ animation-delay: 0.3s; }
+.inicio-contenido > :nth-child(2){ animation-delay: 0.45s; }
+.inicio-contenido > :nth-child(3){ animation-delay: 0.6s; }
+.inicio-contenido > :nth-child(4){ animation-delay: 0.75s; }
+.inicio-contenido > :nth-child(5){ animation-delay: 0.9s; }
+
+/* Etiqueta: se lee como el encabezado de un capítulo */
+.inicio-etiqueta{
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: var(--morado);
+}
+
+.inicio-etiqueta::before{
+    content: 'Capítulo 1  ·  ';         /* Se agrega solo con CSS */
+}
+
+/* Título */
+.inicio-contenido h1{
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+    font-weight: 500;
+    line-height: 1.12;
+    color: var(--tinta);
+    margin-bottom: 1.3rem;
+}
+
+/* Tu nombre: cursiva, degradado que se desliza y subrayado ondulado como a mano */
+.inicio-contenido h1 span{
+    font-style: italic;
+    background: linear-gradient(120deg, var(--morado), var(--rosa), var(--azul), var(--morado));
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: underline wavy var(--rosa);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    animation: brillo 6s linear infinite;
+}
+
+@keyframes brillo{
+    to{ background-position: 250% center; }
+}
+
+/* Párrafo con letra capital, como en un libro */
+.inicio-texto{
+    font-size: 1rem;
+    line-height: 1.85;
+    color: rgb(74, 61, 92);
+    margin-bottom: 1.8rem;
+}
+
+.inicio-texto::first-letter{
+    float: left;
+    padding: 0.2rem 0.55rem 0 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 3.6rem;
+    line-height: 0.85;
+    font-weight: 600;
+    color: var(--morado);
+}
+
+/* Botón */
+.btn-inicio{
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(120deg, var(--morado), var(--rosa));
+    border-radius: 50px;
+    box-shadow: 0 10px 22px rgba(138, 43, 226, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-inicio::after{
+    content: '→';
+    transition: transform 0.3s ease;
+}
+
+/* Brillo que cruza el botón */
+.btn-inicio::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+}
+
+.btn-inicio:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(226, 43, 192, 0.4);
+}
+
+.btn-inicio:hover::after{ transform: translateX(5px); }
+
+.btn-inicio:hover::before{
+    left: 130%;
+    transition: left 0.7s ease;
+}
+
+/* Redes sociales (con iconos Boxicons) */
+.inicio-redes{
+    margin-top: 1.8rem;
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+}
+
+.inicio-redes a{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--tinta);
+    text-decoration: none;
+    background: transparent;
+    border: 1.5px solid rgba(42, 24, 64, 0.25);
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.inicio-redes a i{
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--morado);
+    transition: color 0.3s ease;
+}
+
+.inicio-redes a:hover{
+    color: #fff;
+    background: var(--tinta);
+    border-color: var(--tinta);
+    transform: translateY(-3px);
+}
+
+.inicio-redes a:hover i{
+    color: rgb(233, 99, 233);
+}
+
+/* Número de página al final de la página izquierda */
+.inicio-contenido::after{
+    content: '— 1 —';
+    display: block;
+    margin-top: 2rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.85rem;
+    text-align: center;
+    color: #b79ad3;
+}
+
+/* ---------- Página derecha: tu foto como polaroid ---------- */
+.inicio-foto{
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: 100%;
+    max-width: 300px;
+    padding: 14px 14px 62px;            /* Más espacio abajo, como una polaroid */
+    background: #fff;
+    box-shadow: 0 18px 35px rgba(60, 30, 90, 0.28);
+    transform: rotate(3deg);
+    /* Efecto de pasar página al cargar */
+    transform-origin: left center;
+    animation: pasar-pagina 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards;
+}
+
+@keyframes pasar-pagina{
+    from{
+        opacity: 0;
+        transform: rotateY(-75deg) rotate(3deg);
+    }
+    to{
+        opacity: 1;
+        transform: rotateY(0) rotate(3deg);
+    }
+}
+
+.inicio-foto img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+/* Cinta adhesiva que sujeta la foto */
+.inicio-foto::before{
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    width: 110px;
+    height: 32px;
+    background: repeating-linear-gradient(45deg,
+        rgba(233, 99, 233, 0.6) 0 8px, rgba(255, 255, 255, 0.55) 8px 16px);
+    transform: translateX(-50%) rotate(-4deg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Frase escrita a mano en la parte inferior de la polaroid */
+.inicio-foto::after{
+    content: 'mi historia empieza aquí ✦';
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 1.25rem;
+    color: var(--tinta);
+}
+
+/* ---------- Animación de entrada ---------- */
+@keyframes aparecer{
+    from{
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Pantallas pequeñas: el libro pasa a una sola página ---------- */
+@media (max-width: 768px){
+    .inicio{
+        grid-template-columns: 1fr;
+        row-gap: 3rem;
+        padding: 125px 12% 70px;
+    }
+
+    .inicio::before{
+        width: 94%;
+        background: var(--papel);       /* Una sola página, sin lomo */
+    }
+
+    .inicio::after{
+        display: none;                  /* Se oculta el marcapáginas */
+    }
+
+    .inicio-foto{
+        order: -1;                      /* La foto queda arriba */
+        max-width: 240px;
+    }
+
+    .inicio-contenido{
+        text-align: center;
+    }
+
+    .inicio-texto{
+        text-align: left;
+    }
+
+    .inicio-redes{
+        justify-content: center;
+    }
+}
+
+/* Para quienes tienen desactivadas las animaciones en su dispositivo */
+@media (prefers-reduced-motion: reduce){
+    .inicio,
+    .inicio::after,
+    .inicio-contenido > *,
+    .inicio-contenido h1 span,
+    .inicio-foto{
+        animation: none;
+    }
+}
+
+
+/* =====================================================
+   SECCIÓN SOBRE MÍ  (Capítulo 2)
+   Fondo claro y suave, título con número gigante de capítulo,
+   y "datos curiosos" como tarjetas de fichero de biblioteca.
+   ===================================================== */
+
+.sobre-mi{
+    position: relative;
+    scroll-margin-top: 75px;            /* Al llegar con el menú, el navbar fijo no tapa el título */
+    padding: 110px max(5%, calc((100% - 1040px) / 2)) 110px;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;   /* Título a la izquierda, texto a la derecha */
+    column-gap: 4rem;
+    align-items: start;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f7ecff 0%, #ffffff 55%, #f1f6ff 100%);
+}
+
+/* Manchas de color difuminadas de fondo */
+.sobre-mi::before,
+.sobre-mi::after{
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.28;
+    z-index: 0;
+}
+
+.sobre-mi::before{
+    width: 320px;
+    height: 320px;
+    background: rgb(233, 99, 233);
+    top: -90px;
+    right: -70px;
+}
+
+.sobre-mi::after{
+    width: 300px;
+    height: 300px;
+    background: rgb(21, 204, 218);
+    bottom: -90px;
+    left: -70px;
+}
+
+/* Todo el contenido queda por encima de las manchas */
+.sobre-cabecera,
+.sobre-texto,
+.sobre-datos{
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Cabecera: número gigante + título ---------- */
+.sobre-cabecera{
+    padding-top: 2.5rem;
+}
+
+/* Número de capítulo gigante, solo con contorno, detrás del título */
+.sobre-numero{
+    position: absolute;
+    top: -30px;
+    left: -12px;
+    z-index: -1;                        /* Detrás del título */
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(7rem, 16vw, 11rem);
+    font-weight: 600;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(138, 43, 226, 0.3);   /* Solo el contorno */
+    user-select: none;
+}
+
+.sobre-etiqueta{
+    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: var(--morado);
+}
+
+.sobre-mi h2{
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--tinta);
+}
+
+/* "mí" en cursiva con el degradado que se desliza */
+.sobre-mi h2 span{
+    font-style: italic;
+    background: linear-gradient(120deg, var(--morado), var(--rosa), var(--azul), var(--morado));
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brillo 6s linear infinite;
+}
+
+/* Línea decorativa debajo del título */
+.sobre-cabecera::after{
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    margin-top: 1.4rem;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--rosa), var(--azul));
+}
+
+/* ---------- Texto ---------- */
+.sobre-texto{
+    padding-top: 2.5rem;
+}
+
+.sobre-texto p{
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgb(74, 61, 92);
+}
+
+.sobre-texto p + p{
+    margin-top: 1.2rem;
+}
+
+/* Letra capital en el primer párrafo, como en un libro */
+.sobre-texto p:first-child::first-letter{
+    float: left;
+    padding: 0.2rem 0.6rem 0 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 3.8rem;
+    line-height: 0.85;
+    font-weight: 600;
+    color: var(--morado);
+}
+
+/* ---------- Datos curiosos: tarjetas de fichero ---------- */
+.sobre-datos{
+    grid-column: 1 / -1;                /* Ocupan todo el ancho, debajo del título y el texto */
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.4rem;
+}
+
+.dato{
+    position: relative;
+    padding: 1.7rem 1.4rem 1.5rem;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(138, 43, 226, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(138, 43, 226, 0.14);
+    transform: rotate(-1.2deg);         /* Ligeramente inclinadas, como fichas */
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.dato:nth-child(even){
+    transform: rotate(1.2deg);          /* Alternan la inclinación */
+}
+
+/* Franja de color arriba de cada tarjeta */
+.dato::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--morado), var(--rosa), var(--azul));
+}
+
+.dato:hover{
+    transform: rotate(0deg) translateY(-8px);   /* Se endereza y sube */
+    box-shadow: 0 22px 40px rgba(138, 43, 226, 0.25);
+}
+
+/* Icono en cuadro con degradado */
+.dato i{
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--morado), var(--rosa));
+    border-radius: 14px;
+    box-shadow: 0 8px 18px rgba(138, 43, 226, 0.3);
+}
+
+.dato h3{
+    margin: 1rem 0 0.4rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--tinta);
+}
+
+.dato p{
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgb(100, 85, 120);
+}
+
+/* ---------- Aparecer al hacer scroll (en navegadores que lo permiten) ---------- */
+@supports (animation-timeline: view()){
+    .sobre-cabecera,
+    .sobre-texto,
+    .dato{
+        animation: entrar-scroll linear both;
+        animation-timeline: view();             /* Se activa según la posición al bajar */
+        animation-range: entry 0% entry 55%;
+    }
+
+    @keyframes entrar-scroll{
+        from{
+            opacity: 0;
+            translate: 0 40px;
+        }
+        to{
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px){
+    .sobre-datos{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px){
+    .sobre-mi{
+        grid-template-columns: 1fr;
+        padding: 90px 7% 80px;
+    }
+
+    .sobre-cabecera{
+        padding-top: 2rem;
+        text-align: center;
+    }
+
+    .sobre-cabecera::after{
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .sobre-numero{
+        left: 50%;
+        transform: translateX(-50%);    /* Número centrado */
+    }
+
+    .sobre-texto{
+        padding-top: 1.5rem;
+    }
+
+    .sobre-datos{
+        grid-template-columns: 1fr;
+        margin-top: 3rem;
+    }
+}
+
+/* Para quienes tienen desactivadas las animaciones en su dispositivo */
+@media (prefers-reduced-motion: reduce){
+    .sobre-mi h2 span,
+    .sobre-cabecera,
+    .sobre-texto,
+    .dato{
+        animation: none;
+    }
+}
+
+
+/* =====================================================
+   SECCIÓN CONTACTO
+   Estilo base. Cuando tengas su contenido real, la
+   desarrollamos como capítulo 4.
+   ===================================================== */
+
+.contacto{
+    scroll-margin-top: 75px;            /* El navbar fijo no tapa el título al llegar con el menú */
+    padding: 110px max(5%, calc((100% - 1040px) / 2));
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f7ecff 100%);
+}
+
+.contacto h2{
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 500;
+    color: var(--tinta);
+}
+
+/* Línea decorativa debajo del título */
+.contacto h2::after{
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    margin: 1.2rem auto 1.8rem;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--rosa), var(--azul));
+}
+
+.contacto p{
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgb(74, 61, 92);
+}
+
+/* Títulos de las tarjetas de Sobre mí: misma altura mínima para que todo quede alineado */
+.dato h3{
+    min-height: 2.8rem;
+    display: flex;
+    align-items: flex-end;
+}
+
+
+/* =====================================================
+   SECCIÓN ACTIVIDADES  (Capítulo 3)
+   Tarjetas que giran: por delante la imagen del proyecto,
+   por detrás el texto y el botón para descargar el PDF.
+   ===================================================== */
+
+.actividades{
+    position: relative;
+    scroll-margin-top: 75px;            /* El navbar fijo no tapa el título al llegar con el menú */
+    padding: 110px max(5%, calc((100% - 1100px) / 2));
+    overflow: hidden;
+    text-align: center;
+    background: linear-gradient(180deg, #f1f6ff 0%, #ffffff 50%, #f7ecff 100%);
+}
+
+/* Manchas de color difuminadas de fondo */
+.actividades::before,
+.actividades::after{
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.28;
+    z-index: 0;
+}
+
+.actividades::before{
+    width: 320px;
+    height: 320px;
+    background: rgb(21, 204, 218);
+    top: -90px;
+    left: -70px;
+}
+
+.actividades::after{
+    width: 320px;
+    height: 320px;
+    background: rgb(233, 99, 233);
+    bottom: -90px;
+    right: -70px;
+}
+
+/* ---------- Cabecera: número gigante + título ---------- */
+.actividades-cabecera{
+    position: relative;
+    z-index: 1;
+    padding-top: 2.5rem;
+}
+
+.actividades-numero{
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;                        /* Detrás del título */
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(7rem, 16vw, 11rem);
+    font-weight: 600;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(138, 43, 226, 0.3);   /* Solo el contorno */
+    user-select: none;
+}
+
+.actividades-etiqueta{
+    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: var(--morado);
+}
+
+.actividades h2{
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--tinta);
+}
+
+/* "actividades" en cursiva con el degradado que se desliza */
+.actividades h2 span{
+    font-style: italic;
+    background: linear-gradient(120deg, var(--morado), var(--rosa), var(--azul), var(--morado));
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brillo 6s linear infinite;
+}
+
+/* Línea decorativa debajo del título */
+.actividades-cabecera::after{
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    margin: 1.4rem auto 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--rosa), var(--azul));
+}
+
+/* Párrafo de introducción */
+.actividades-intro{
+    position: relative;
+    z-index: 1;
+    max-width: 660px;
+    margin: 1.8rem auto 0;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgb(74, 61, 92);
+}
+
+/* ---------- Contenedor de las tarjetas ---------- */
+.actividad-proyectos{
+    position: relative;
+    z-index: 1;
+    margin-top: 3.5rem;
+    display: flex;
+    flex-wrap: wrap;                    /* Si no caben, pasan a la siguiente fila */
+    justify-content: center;            /* Las que sobran quedan centradas */
+    gap: 2.2rem;
+}
+
+/* ---------- Tarjeta (el contenedor da la perspectiva 3D) ---------- */
+.proyecto{
+    width: 320px;
+    height: 430px;
+    perspective: 1200px;                /* Necesario para el efecto de giro */
+    outline: none;
+    cursor: pointer;
+    transition: transform 0.35s ease;
+}
+
+/* Ligeramente inclinadas, como fichas */
+.proyecto:nth-child(odd){ transform: rotate(-1deg); }
+.proyecto:nth-child(even){ transform: rotate(1deg); }
+
+/* Pieza que realmente gira */
+.proyecto-interior{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;       /* Mantiene las dos caras en 3D */
+    transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+/* Cómo se activa el giro:
+   - En computadora: al pasar el cursor
+   - En celular: al tocar la tarjeta
+   - Con teclado: al enfocarla con la tecla Tab */
+@media (hover: hover){
+    .proyecto:hover{
+        transform: rotate(0deg) translateY(-8px);   /* Se endereza y sube */
+    }
+
+    .proyecto:hover .proyecto-interior{
+        transform: rotateY(180deg);
+    }
+}
+
+@media (hover: none){
+    .proyecto:focus .proyecto-interior{
+        transform: rotateY(180deg);
+    }
+}
+
+.proyecto:focus-visible .proyecto-interior{
+    transform: rotateY(180deg);
+}
+
+/* ---------- Las dos caras ---------- */
+.proyecto-frente,
+.proyecto-reverso{
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    backface-visibility: hidden;        /* Oculta la cara que queda de espaldas */
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 16px 36px rgba(138, 43, 226, 0.22);
+}
+
+/* ---------- Cara delantera: imagen + título ---------- */
+.proyecto-frente{
+    background: linear-gradient(135deg, var(--morado), var(--azul));  /* Se ve si la imagen no carga */
+}
+
+.proyecto-frente img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                  /* Recorta sin deformar */
+}
+
+/* Sombra morada en la parte de abajo para que se lea el título */
+.proyecto-frente::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 35%, rgba(42, 24, 64, 0.92) 100%);
+}
+
+.proyecto-titulo{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;                         /* Por encima de la sombra */
+    padding: 1.5rem;
+    text-align: left;
+    color: #fff;
+}
+
+.proyecto-titulo h3{
+    margin: 0.7rem 0 0.6rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.proyecto-giro{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+/* Etiqueta pequeña "Proyecto 01" */
+.proyecto-tag{
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+}
+
+/* ---------- Cara trasera: texto + botón de descarga ---------- */
+.proyecto-reverso{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.8rem 1.6rem 1.6rem;
+    text-align: left;
+    background: #fff;
+    border: 1px solid rgba(138, 43, 226, 0.12);
+    transform: rotateY(180deg);         /* Empieza de espaldas */
+}
+
+/* Franja de color arriba */
+.proyecto-reverso::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--morado), var(--rosa), var(--azul));
+}
+
+.proyecto-reverso .proyecto-tag{
+    color: var(--morado);
+    background: rgba(138, 43, 226, 0.1);
+}
+
+.proyecto-reverso h3{
+    margin: 0.9rem 0 0.7rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--tinta);
+}
+
+.proyecto-reverso p{
+    flex: 1;                            /* Empuja el botón hacia abajo */
+    overflow-y: auto;                   /* Si el texto es largo, se desplaza */
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: rgb(100, 85, 120);
+}
+
+/* Botón de descarga */
+.btn-descarga{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(120deg, var(--morado), var(--rosa));
+    border-radius: 50px;
+    box-shadow: 0 10px 22px rgba(138, 43, 226, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-descarga i{
+    font-size: 1.2rem;
+}
+
+.btn-descarga:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(226, 43, 192, 0.4);
+}
+
+/* ---------- Aparecer al hacer scroll (en navegadores que lo permiten) ---------- */
+@supports (animation-timeline: view()){
+    .actividades-cabecera,
+    .actividades-intro,
+    .proyecto{
+        animation: entrar-scroll linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+    }
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 768px){
+    .actividades{
+        padding: 90px 7% 80px;
+    }
+
+    .proyecto{
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+/* Para quienes tienen desactivadas las animaciones en su dispositivo */
+@media (prefers-reduced-motion: reduce){
+    .actividades h2 span,
+    .actividades-cabecera,
+    .actividades-intro,
+    .proyecto{
+        animation: none;
+    }
+
+    .proyecto-interior{
+        transition: none;
+    }
+}
+/* Versión sin 3D: la cara de atrás aparece encima con un fundido */
+.proyecto{
+    perspective: none;
+}
+
+.proyecto-interior{
+    transform: none !important;
+    transform-style: flat;
+}
+
+.proyecto-frente,
+.proyecto-reverso{
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+}
+
+.proyecto-reverso{
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.4s ease;
+}
+
+@media (hover: hover){
+    .proyecto:hover .proyecto-reverso{
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/* En celular: se queda visible mientras la tocas */
+@media (hover: none){
+    .proyecto:focus-within .proyecto-reverso{
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+/* =====================================================
+   VENTANA DE CONFIRMAR DESCARGA
+   ===================================================== */
+
+/* Fondo oscuro que cubre toda la pantalla */
+.modal-descarga{
+    position: fixed;
+    inset: 0;
+    z-index: 2000;                      /* Por encima del navbar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(42, 24, 64, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;                 /* Oculta por defecto */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-descarga.abierto{
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Caja blanca */
+.modal-caja{
+    width: min(100%, 420px);
+    padding: 2rem 1.8rem 1.6rem;
+    text-align: center;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px rgba(42, 24, 64, 0.4);
+    transform: scale(0.92) translateY(10px);
+    transition: transform 0.3s ease;
+}
+
+.modal-descarga.abierto .modal-caja{
+    transform: scale(1) translateY(0);
+}
+
+/* Icono con degradado */
+.modal-icono{
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--morado), var(--rosa));
+    border-radius: 18px;
+    box-shadow: 0 10px 22px rgba(138, 43, 226, 0.35);
+}
+
+.modal-caja h3{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--tinta);
+}
+
+.modal-caja p{
+    margin: 0.4rem 0 1.4rem;
+    font-size: 0.95rem;
+    color: rgb(100, 85, 120);
+}
+
+.modal-caja label{
+    display: block;
+    margin-bottom: 0.4rem;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--morado);
+}
+
+/* Campo de texto con ".pdf" al final */
+.modal-campo{
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    border: 1.5px solid rgba(138, 43, 226, 0.3);
+    border-radius: 14px;
+    background: #faf5ff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.modal-campo:focus-within{
+    border-color: var(--morado);
+    box-shadow: 0 0 0 4px rgba(138, 43, 226, 0.15);
+}
+
+.modal-campo input{
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+    color: var(--tinta);
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.modal-campo span{
+    color: rgb(120, 100, 140);
+    font-weight: 600;
+}
+
+/* Botones */
+.modal-botones{
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.modal-botones button{
+    flex: 1;
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.modal-cancelar{
+    color: var(--tinta);
+    background: transparent;
+    border: 1.5px solid rgba(42, 24, 64, 0.25);
+}
+
+.modal-cancelar:hover{
+    background: #f3ebfa;
+}
+
+.modal-aceptar{
+    color: #fff;
+    background: linear-gradient(120deg, var(--morado), var(--rosa));
+    border: none;
+    box-shadow: 0 10px 22px rgba(138, 43, 226, 0.35);
+}
+
+.modal-aceptar:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(226, 43, 192, 0.4);
+}
+/* =====================================================
+   SECCIÓN CONTACTO  (Capítulo 4)
+   Fondo oscuro como en Inicio, para cerrar el libro.
+   Izquierda: ubicación y redes. Derecha: formulario.
+   ===================================================== */
+
+.contacto-seccion{
+    position: relative;
+    scroll-margin-top: 75px;            /* El navbar fijo no tapa el título */
+    padding: 110px max(5%, calc((100% - 1040px) / 2)) 110px;
+    overflow: hidden;
+    color: #fff;
+    background-color: #1d1030;
+    background-image:
+        radial-gradient(circle at 85% 10%, rgba(233, 99, 233, 0.30), transparent 45%),
+        radial-gradient(circle at 10% 95%, rgba(21, 204, 218, 0.20), transparent 45%);
+}
+
+/* ---------- Cabecera ---------- */
+.contacto-cabecera{
+    position: relative;
+    z-index: 1;
+    padding-top: 2.5rem;
+    text-align: center;
+}
+
+.contacto-numero{
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;                        /* Detrás del título */
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(7rem, 16vw, 11rem);
+    font-weight: 600;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(233, 99, 233, 0.35);   /* Solo el contorno */
+    user-select: none;
+}
+
+.contacto-etiqueta{
+    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: rgb(233, 99, 233);
+}
+
+.contacto-seccion h2{
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.contacto-seccion h2 span{
+    font-style: italic;
+    background: linear-gradient(120deg, #c9a0ff, var(--rosa), var(--azul), #c9a0ff);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brillo 6s linear infinite;
+}
+
+/* Línea decorativa debajo del título */
+.contacto-cabecera::after{
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    margin: 1.4rem auto 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--rosa), var(--azul));
+}
+
+.contacto-intro{
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 1.8rem auto 0;
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(225, 210, 245, 0.85);
+}
+
+/* ---------- Dos columnas ---------- */
+.contacto-contenido{
+    position: relative;
+    z-index: 1;
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3.5rem;
+    align-items: start;
+    text-align: left;
+}
+
+/* ---------- Columna izquierda ---------- */
+.contacto-titulo{
+    margin-bottom: 1.4rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Barrita de color antes de cada título */
+.contacto-titulo::before{
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 4px;
+    margin-right: 0.8rem;
+    vertical-align: middle;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--rosa), var(--azul));
+}
+
+.contacto-lista{
+    list-style: none;
+    display: grid;
+    gap: 1.3rem;
+    margin-bottom: 2.6rem;
+}
+
+.contacto-lista li{
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Icono dentro de un círculo con degradado */
+.contacto-lista li > i{
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--morado), var(--rosa));
+    border-radius: 50%;
+    box-shadow: 0 10px 22px rgba(138, 43, 226, 0.4);
+}
+
+.contacto-lista span{
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(233, 99, 233);
+}
+
+.contacto-lista p,
+.contacto-lista a{
+    display: block;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contacto-lista a:hover{
+    color: rgb(21, 204, 218);
+}
+
+/* Redes sociales: tres círculos */
+.contacto-redes{
+    display: flex;
+    gap: 1rem;
+}
+
+.contacto-redes a{
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #fff;
+    text-decoration: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contacto-redes a:hover{
+    transform: translateY(-5px);
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--morado), var(--rosa));
+    box-shadow: 0 12px 24px rgba(226, 43, 192, 0.4);
+}
+
+/* ---------- Columna derecha: formulario ---------- */
+.contacto-form{
+    position: relative;
+    padding: 2.2rem 2rem 1.8rem;
+    overflow: hidden;
+    color: var(--tinta);
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+}
+
+/* Franja de color arriba */
+.contacto-form::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--morado), var(--rosa), var(--azul));
+}
+
+.campo{
+    margin-bottom: 1.2rem;
+}
+
+.campo label{
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--morado);
+}
+
+/* Cuadros de texto y textarea */
+.campo input,
+.campo textarea{
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--tinta);
+    background: #faf5ff;
+    border: 1.5px solid rgba(138, 43, 226, 0.25);
+    border-radius: 14px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.campo textarea{
+    min-height: 150px;
+    resize: vertical;                   /* Solo se puede estirar hacia abajo */
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder{
+    color: rgba(100, 85, 120, 0.55);
+}
+
+.campo input:focus,
+.campo textarea:focus{
+    background: #fff;
+    border-color: var(--morado);
+    box-shadow: 0 0 0 4px rgba(138, 43, 226, 0.15);
+}
+
+/* Si escribió algo inválido (por ejemplo un correo mal escrito), el borde se vuelve rosa */
+.campo input:not(:placeholder-shown):invalid{
+    border-color: var(--rosa);
+}
+
+/* Botón Enviar */
+.btn-enviar{
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.95rem 2rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(120deg, var(--morado), var(--rosa));
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 10px 22px rgba(138, 43, 226, 0.35);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-enviar i{
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-enviar:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(226, 43, 192, 0.4);
+}
+
+.btn-enviar:hover i{
+    transform: translateX(5px);
+}
+
+/* Mensaje que aparece después de enviar */
+.form-aviso{
+    min-height: 1.4rem;
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--morado);
+}
+
+/* ---------- Aparecer al hacer scroll (en navegadores que lo permiten) ---------- */
+@supports (animation-timeline: view()){
+    .contacto-cabecera,
+    .contacto-intro,
+    .contacto-info,
+    .contacto-form{
+        animation: entrar-scroll linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+    }
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px){
+    .contacto-contenido{
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px){
+    .contacto-seccion{
+        padding: 90px 7% 80px;
+    }
+
+    .contacto-form{
+        padding: 2rem 1.4rem 1.5rem;
+    }
+}
+
+/* Para quienes tienen desactivadas las animaciones en su dispositivo */
+@media (prefers-reduced-motion: reduce){
+    .contacto-seccion h2 span,
+    .contacto-cabecera,
+    .contacto-intro,
+    .contacto-info,
+    .contacto-form{
+        animation: none;
+    }
+}
+/* =====================================================
+   SECCIÓN HABILIDADES (Capítulo 4)
+   Diseño "índice del libro": dos páginas abiertas
+   ===================================================== */
+
+.Habilidades{
+    position: relative;
+    scroll-margin-top: 75px;                /* El navbar fijo no tapa el título */
+    min-height: calc(100vh - 75px);         /* Ocupa justo la pantalla bajo el navbar */
+    padding: 1rem max(4%, calc((100% - 1040px) / 2)) 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f7ecff 0%, #ffffff 55%, #f1f6ff 100%);
+}
+
+/* Manchas de color difuminadas de fondo */
+.Habilidades::before,
+.Habilidades::after{
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.28;
+    z-index: 0;
+}
+
+.Habilidades::before{
+    width: 300px;
+    height: 300px;
+    background: rgb(233, 99, 233);
+    top: -90px;
+    left: -70px;
+}
+
+.Habilidades::after{
+    width: 280px;
+    height: 280px;
+    background: rgb(21, 204, 218);
+    bottom: -90px;
+    right: -70px;
+}
+
+/* ---------- Cabecera compacta ---------- */
+.hab-cabecera{
+    position: relative;
+    z-index: 1;
+    padding-top: 1.4rem;
+    text-align: center;
+}
+
+.hab-numero{
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(4.5rem, 9vw, 6.5rem);
+    font-weight: 600;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(138, 43, 226, 0.3);
+    user-select: none;
+}
+
+.hab-etiqueta{
+    margin-bottom: 0.2rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: var(--morado);
+}
+
+.Habilidades h2{
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--tinta);
+}
+
+.Habilidades h2 span{
+    font-style: italic;
+    background: linear-gradient(120deg, var(--morado), var(--rosa), var(--azul), var(--morado));
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brillo 6s linear infinite;
+}
+
+.hab-cabecera::after{
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    margin: 0.8rem auto 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--rosa), var(--azul));
+}
+
+/* ---------- El libro abierto ---------- */
+.hab-libro{
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1040px;
+    margin: 1.2rem auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 14px;
+    /* Dos páginas con sombra en el centro, como el lomo */
+    background: linear-gradient(to right,
+        var(--papel) 0%, #f4e8fc 44%, #dcc8f0 50%, #f4e8fc 56%, var(--papel) 100%);
+    box-shadow:
+        0 8px 0 -2px #efe0fa,
+        0 15px 0 -5px #dcc6f0,
+        0 30px 60px rgba(60, 30, 90, 0.25);
+}
+
+.hab-pagina{
+    position: relative;
+    padding: 1.3rem 2.2rem 2.2rem;
+}
+
+.hab-pagina:first-child{
+    padding-right: 3.2rem;                  /* Deja libre el lomo */
+}
+
+.hab-pagina:last-child{
+    padding-left: 3.2rem;
+}
+
+/* Número de página al final de cada página */
+.hab-pagina::after{
+    content: '— 1 —';
+    position: absolute;
+    bottom: 0.7rem;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.8rem;
+    color: #b79ad3;
+}
+
+.hab-pagina:last-child::after{
+    content: '— 2 —';
+}
+
+/* ---------- Grupos ---------- */
+.hab-grupo + .hab-grupo{
+    margin-top: clamp(0.7rem, 2vh, 1.1rem);
+}
+
+.hab-grupo h3{
+    margin-bottom: 0.45rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--morado);
+}
+
+.hab-lista{
+    list-style: none;
+    display: grid;
+    gap: clamp(0.4rem, 1.1vh, 0.6rem);
+}
+
+/* ---------- Una habilidad: nombre | barra | porcentaje ---------- */
+.hab-item{
+    display: grid;
+    grid-template-columns: minmax(0, 10.5rem) 1fr 2.6rem;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.93rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--tinta);
+}
+
+.hab-valor{
+    text-align: right;
+    font-weight: 700;
+    color: var(--morado);
+}
+
+.hab-barra{
+    height: 8px;
+    overflow: hidden;
+    background: rgba(138, 43, 226, 0.14);
+    border-radius: 50px;
+}
+
+.hab-barra i{
+    display: block;
+    height: 100%;
+    width: var(--nivel);                    /* Sin JavaScript, la barra se ve completa */
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--morado), var(--rosa), var(--azul));
+}
+
+/* Con JavaScript: arranca vacía y se llena al llegar a la sección */
+.js .Habilidades .hab-barra i{
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.js .Habilidades.visible .hab-barra i{
+    width: var(--nivel);
+}
+
+.js .Habilidades.visible .hab-item:nth-child(2) i{ transition-delay: 0.15s; }
+.js .Habilidades.visible .hab-item:nth-child(3) i{ transition-delay: 0.3s; }
+
+/* ---------- Lista con viñetas (habilidades blandas) ---------- */
+.hab-blandas{
+    list-style: none;
+    display: grid;
+    gap: clamp(0.3rem, 0.9vh, 0.45rem);
+}
+
+.hab-blandas li{
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: rgb(74, 61, 92);
+}
+
+.hab-blandas li::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.4em;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--morado), var(--rosa));
+    box-shadow: 0 3px 8px rgba(138, 43, 226, 0.35);
+}
+
+/* ---------- Pantallas pequeñas: una sola página ---------- */
+@media (max-width: 900px){
+    .Habilidades{
+        min-height: auto;
+        justify-content: flex-start;
+        padding: 1rem 5% 2rem;
+    }
+
+    .hab-libro{
+        grid-template-columns: 1fr;
+        background: var(--papel);
+    }
+
+    .hab-pagina:first-child,
+    .hab-pagina:last-child{
+        padding: 1.3rem 1.4rem 1rem;
+    }
+
+    .hab-pagina:last-child{
+        padding-top: 0;
+        padding-bottom: 1.6rem;
+    }
+
+    .hab-pagina::after{
+        display: none;
+    }
+
+    .hab-item{
+        grid-template-columns: minmax(0, 8.5rem) 1fr 2.6rem;
+    }
+}
+
+/* Para quienes tienen desactivadas las animaciones en su dispositivo */
+@media (prefers-reduced-motion: reduce){
+    .Habilidades h2 span{
+        animation: none;
+    }
+
+    .js .Habilidades .hab-barra i{
+        transition: none;
+    }
+}
+/* =====================================================
+   AJUSTE DE ESPACIOS: quita el espacio en blanco sobre los títulos
+   (va al final de style.css para que tenga prioridad)
+   ===================================================== */
+.sobre-mi,
+.actividades,
+.contacto-seccion{
+    padding-top: 1.2rem;
+    padding-bottom: 3.5rem;
+}
+
+.sobre-cabecera,
+.actividades-cabecera,
+.contacto-cabecera{
+    padding-top: 1.4rem;
+}
+
+.sobre-texto{
+    padding-top: 1.4rem;                /* Alineado con el título */
+}
+
+.sobre-numero,
+.actividades-numero,
+.contacto-numero{
+    top: -6px;                          /* El número gigante ya no queda cortado ni lejos */
+}
+/* =====================================================
+   SOBRE MÍ: un poco más de espacio arriba y abajo
+   ===================================================== */
+.sobre-mi{
+    padding-top: 3.5rem;
+    padding-bottom: 5rem;
+}
+
+.sobre-cabecera{
+    padding-top: 2.4rem;
+}
+
+.sobre-texto{
+    padding-top: 2.4rem;                /* Alineado con el título */
+}
+
+.sobre-numero{
+    top: -20px;                         /* El número gigante respira mejor */
+}
+/* =====================================================
+   CONTACTO: todo visible en una sola pantalla
+   (va al final de style.css para que tenga prioridad)
+   ===================================================== */
+.contacto-seccion{
+    min-height: calc(100vh - 75px);     /* Ocupa justo la pantalla bajo el navbar */
+    padding: 1rem max(4%, calc((100% - 1040px) / 2)) 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;            /* Todo queda centrado y a la vista */
+}
+
+/* ---------- Cabecera compacta ---------- */
+.contacto-cabecera{
+    padding-top: 1.4rem;
+}
+
+.contacto-numero{
+    top: -6px;
+    font-size: clamp(4.5rem, 9vw, 6.5rem);
+}
+
+.contacto-seccion h2{
+    font-size: clamp(2rem, 4vw, 2.7rem);
+}
+
+.contacto-cabecera::after{
+    margin-top: 0.8rem;
+}
+
+.contacto-intro{
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ---------- Dos columnas ---------- */
+.contacto-contenido{
+    margin-top: 1.4rem;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+/* ---------- Columna izquierda ---------- */
+.contacto-titulo{
+    margin-bottom: 0.9rem;
+    font-size: 1.3rem;
+}
+
+.contacto-lista{
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.contacto-lista li > i{
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+}
+
+.contacto-lista p,
+.contacto-lista a{
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.contacto-redes a{
+    width: 46px;
+    height: 46px;
+    font-size: 1.4rem;
+}
+
+/* ---------- Formulario compacto ---------- */
+.contacto-form{
+    padding: 1.5rem 1.6rem 1.2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;     /* Nombre y Email lado a lado */
+    column-gap: 1rem;
+}
+
+/* Asunto, mensaje, botón y aviso ocupan todo el ancho */
+.contacto-form .campo:nth-child(n+3),
+.contacto-form .btn-enviar,
+.contacto-form .form-aviso{
+    grid-column: 1 / -1;
+}
+
+.campo{
+    margin-bottom: 0.8rem;
+}
+
+.campo label{
+    margin-bottom: 0.3rem;
+    font-size: 0.72rem;
+}
+
+.campo input,
+.campo textarea{
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+}
+
+.campo textarea{
+    min-height: 90px;
+}
+
+.btn-enviar{
+    padding: 0.8rem 2rem;
+}
+
+.form-aviso{
+    min-height: 1rem;
+    margin-top: 0.6rem;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px){
+    .contacto-seccion{
+        min-height: auto;
+        justify-content: flex-start;
+        padding: 1rem 7% 2.5rem;
+    }
+
+    .contacto-contenido{
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+}
+
+@media (max-width: 520px){
+    .contacto-form{
+        grid-template-columns: 1fr;     /* En celular, un campo por fila */
+    }
+
+    .contacto-form .campo:nth-child(n+3),
+    .contacto-form .btn-enviar,
+    .contacto-form .form-aviso{
+        grid-column: auto;
+    }
+}
+/* =====================================================
+   BLOQUE CURRICULUM VITAE (dentro de Actividades)
+   ===================================================== */
+.cv-bloque{
+    position: relative;
+    z-index: 1;
+    scroll-margin-top: 95px;                /* El navbar fijo no tapa el bloque */
+    max-width: 760px;
+    margin: 3.5rem auto 0;
+    padding: 2rem 2rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    overflow: hidden;
+    text-align: left;
+    background: #fff;
+    border: 1px solid rgba(138, 43, 226, 0.12);
+    border-radius: 22px;
+    box-shadow: 0 16px 36px rgba(138, 43, 226, 0.22);
+}
+
+/* Franja de color arriba */
+.cv-bloque::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--morado), var(--rosa), var(--azul));
+}
+
+/* Hoja con icono */
+.cv-icono{
+    flex-shrink: 0;
+    width: 96px;
+    height: 124px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--morado), var(--rosa));
+    border-radius: 14px;
+    box-shadow: 0 12px 24px rgba(138, 43, 226, 0.35);
+    transform: rotate(-3deg);
+}
+
+.cv-bloque .proyecto-tag{
+    color: var(--morado);
+    background: rgba(138, 43, 226, 0.1);
+}
+
+.cv-texto h3{
+    margin: 0.7rem 0 0.5rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--tinta);
+}
+
+.cv-texto p{
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgb(100, 85, 120);
+}
+
+.cv-botones{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+}
+
+.cv-botones .btn-descarga{
+    margin-top: 0;
+}
+
+/* Botón "Ver CV" (con borde) */
+.btn-ver{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--morado);
+    background: transparent;
+    border: 1.5px solid var(--morado);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.btn-ver i{
+    font-size: 1.2rem;
+}
+
+.btn-ver:hover{
+    color: #fff;
+    background: var(--morado);
+    transform: translateY(-3px);
+}
+
+/* ---------- Visor del PDF ---------- */
+.visor-cv{
+    position: fixed;
+    inset: 0;
+    z-index: 2000;                          /* Por encima del navbar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(42, 24, 64, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.visor-cv.abierto{
+    opacity: 1;
+    visibility: visible;
+}
+
+.visor-caja{
+    width: min(100%, 920px);
+    height: min(92vh, 860px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(42, 24, 64, 0.45);
+    transform: scale(0.96);
+    transition: transform 0.3s ease;
+}
+
+.visor-cv.abierto .visor-caja{
+    transform: scale(1);
+}
+
+.visor-barra{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1.2rem;
+    background: linear-gradient(120deg, var(--morado), var(--rosa));
+    color: #fff;
+}
+
+.visor-barra h3{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.visor-acciones{
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.visor-enlace{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.visor-enlace:hover{
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.visor-cerrar{
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.visor-cerrar:hover{
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.visor-caja iframe{
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #f3ebfa;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 600px){
+    .cv-bloque{
+        flex-direction: column;
+        text-align: center;
+        padding: 1.8rem 1.4rem 1.6rem;
+    }
+
+    .cv-botones{
+        justify-content: center;
+    }
+
+    .visor-barra h3{
+        display: none;
+    }
+
+    .visor-acciones{
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .visor-cv,
+    .visor-caja{
+        transition: none;
+    }
+}
+/* =====================================================
+   FOOTER (tres partes: redes, organización y mapa)
+   ===================================================== */
+.footer{
+    position: relative;
+    color: rgba(225, 210, 245, 0.85);
+    background: #140a22;
+    border-top: 4px solid transparent;
+    border-image: linear-gradient(90deg, var(--morado), var(--rosa), var(--azul)) 1;
+}
+
+.footer-contenido{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 5% 2.2rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.8fr 1.3fr;
+    gap: 2.5rem;
+}
+
+/* ---------- Parte 1: redes ---------- */
+.footer-logo{
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    font-family: 'Gill Sans', 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-logo span{
+    background: linear-gradient(135deg, #c9a0ff, var(--rosa));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-texto{
+    max-width: 320px;
+    margin-bottom: 1.2rem;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+.footer-redes{
+    display: flex;
+    gap: 0.8rem;
+}
+
+.footer-redes a{
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #fff;
+    text-decoration: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-redes a:hover{
+    transform: translateY(-4px);
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--morado), var(--rosa));
+}
+
+/* ---------- Títulos de columnas ---------- */
+.footer-titulo{
+    margin-bottom: 1.1rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.footer-titulo::after{
+    content: '';
+    display: block;
+    width: 36px;
+    height: 3px;
+    margin-top: 0.5rem;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--rosa), var(--azul));
+}
+
+/* ---------- Parte 2: menú ---------- */
+.footer-menu{
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.footer-menu a{
+    display: inline-block;
+    font-size: 0.95rem;
+    color: rgba(225, 210, 245, 0.85);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-menu a::before{
+    content: '›';
+    margin-right: 0.5rem;
+    color: var(--rosa);
+}
+
+.footer-menu a:hover{
+    color: #fff;
+    transform: translateX(5px);
+}
+
+/* ---------- Parte 3: mapa ---------- */
+.footer-mapa{
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.footer-mapa iframe{
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: 0;
+}
+
+.footer-ubicacion{
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.footer-ubicacion i{
+    font-size: 1.2rem;
+    color: var(--rosa);
+}
+
+/* ---------- Franja inferior: año y desarrollador ---------- */
+.footer-inferior{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    padding: 1.1rem max(5%, calc((100% - 1100px) / 2));
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.footer-inferior strong{
+    font-weight: 600;
+    color: #fff;
+}
+
+.footer-inferior i{
+    color: var(--rosa);
+    vertical-align: middle;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px){
+    .footer-contenido{
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-contenido > :last-child{
+        grid-column: 1 / -1;            /* El mapa ocupa todo el ancho */
+    }
+}
+
+@media (max-width: 600px){
+    .footer-contenido{
+        grid-template-columns: 1fr;
+        padding-top: 2.4rem;
+    }
+
+    .footer-inferior{
+        flex-direction: column;
+        text-align: center;
+    }
+}
